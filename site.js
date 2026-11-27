@@ -87,7 +87,7 @@
       var missing = [].filter.call(f.querySelectorAll('[required]'), function(i){ return !i.value.trim(); });
       if (missing.length){ msg.className = 'err'; msg.textContent = 'Please fill in your name, company, email and what you need.'; missing[0].focus(); return; }
       if (!ok){ msg.className = 'err'; msg.textContent = 'Please tick "I\'m not a robot" first.'; return; }
-      f.innerHTML = '<div class="thanks"><h3>Thank you.</h3><p>We\'ll reply within one working day. </p></div>';
+      msg.className = 'err'; msg.textContent = 'Sorry, online enquiries are being set up and this form cannot send yet. Please try again shortly.';
     });
   }
 })();
