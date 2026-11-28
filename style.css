@@ -318,3 +318,11 @@ a.card .pr{display:block;font-weight:700;margin-top:6px;font-size:15px}
 .sec.split{padding-block:clamp(56px,7vw,100px)}
 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* About: stats panel in place of a photo */
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats li{background:var(--grey);border-radius:28px;padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.stats b{font-size:clamp(56px,6vw,88px);font-weight:800;letter-spacing:-.06em;line-height:.9}
+.stats li:last-child b{color:var(--blue)}
+.stats span{color:var(--muted);font-size:16px;margin-top:16px;max-width:18ch}
+@media (max-width:480px){.stats li{min-height:150px;padding:22px 20px}}
