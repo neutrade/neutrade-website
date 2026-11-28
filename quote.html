@@ -45,16 +45,16 @@
         </div>
       </div>
       <div class="formcard fade">
-        <form id="qf" novalidate>
+        <form id="qf" novalidate data-key="">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="f"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
           <div class="f"><label for="q-co">Company</label><input id="q-co" name="company" autocomplete="organization" required></div>
           <div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
           <div class="f"><label for="q-phone">Phone (optional)</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="f full"><label for="q-svc">What do you need help with?</label><input id="q-svc" name="service" list="svc" placeholder="Sourcing, factory check, inspection, lab testing or a mix"><datalist id="svc"><option value="Supplier sourcing"><option value="Factory check"><option value="Quality control inspection"><option value="Lab testing"><option value="More than one"></datalist></div>
           <div class="f full"><label for="q-prod">Tell us about the product</label><textarea id="q-prod" name="product" required placeholder="Product, quantity, target price and timescale"></textarea></div>
-          <div class="f full"><label for="q-file">Specs or images (optional)</label><input id="q-file" name="file" type="file"></div>
-          <div class="captcha" id="cap"><button type="button" id="cap-btn" aria-pressed="false"><span class="b" aria-hidden="true"></span><span>I'm not a robot</span></button><small>Captcha placeholder</small></div>
-          <div class="form-foot"><p id="q-msg">We'll only use your details to reply.</p><button class="btn" type="submit">Send enquiry</button></div>
+          <div class="f full"><label for="q-link">Link to specs or images (optional)</label><input id="q-link" name="link" type="url" placeholder="Google Drive, Dropbox or a product page"></div>
+                    <div class="form-foot"><p id="q-msg">We'll only use your details to reply.</p><button class="btn" type="submit">Send enquiry</button></div>
         </form>
       </div>
     </div>

@@ -76,18 +76,28 @@
     fades.forEach(function(el){ io.observe(el); });
   }
 
-  // Quote form (preview only: nothing is sent)
+  // Quote form: posts to Web3Forms, which forwards to Neutrade's inbox (address held there, not in this code)
   var f = document.getElementById('qf');
   if (f){
-    var cap = document.getElementById('cap'), capBtn = document.getElementById('cap-btn'), ok = false;
-    capBtn.addEventListener('click', function(){ ok = true; cap.classList.add('ok'); cap.querySelector('.b').textContent = '✓'; capBtn.setAttribute('aria-pressed','true'); });
-    var msg = document.getElementById('q-msg');
+    var msg = document.getElementById('q-msg'), btn = f.querySelector('button[type=submit]');
     f.addEventListener('submit', function(e){
       e.preventDefault();
       var missing = [].filter.call(f.querySelectorAll('[required]'), function(i){ return !i.value.trim(); });
       if (missing.length){ msg.className = 'err'; msg.textContent = 'Please fill in your name, company, email and what you need.'; missing[0].focus(); return; }
-      if (!ok){ msg.className = 'err'; msg.textContent = 'Please tick "I\'m not a robot" first.'; return; }
-      msg.className = 'err'; msg.textContent = 'Sorry, online enquiries are being set up and this form cannot send yet. Please try again shortly.';
+      var key = f.getAttribute('data-key');
+      if (!key){ msg.className = 'err'; msg.textContent = 'Sorry, online enquiries are being set up and this form cannot send yet. Please try again shortly.'; return; }
+      var data = new FormData(f);
+      data.append('access_key', key);
+      data.append('subject', 'New quote request from neutrade website');
+      data.append('from_name', 'Neutrade website');
+      btn.disabled = true; msg.className = ''; msg.textContent = 'Sending…';
+      fetch('https://api.web3forms.com/submit', {method:'POST', body:data, headers:{Accept:'application/json'}})
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (j.success){ f.innerHTML = '<div class="thanks"><h3>Thank you.</h3><p>We\'ll reply within one working day.</p></div>'; }
+          else { throw new Error(j.message || 'failed'); }
+        })
+        .catch(function(){ btn.disabled = false; msg.className = 'err'; msg.textContent = 'Sorry, that didn\'t send. Please try again in a moment.'; });
     });
   }
 })();

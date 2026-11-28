@@ -316,3 +316,5 @@ a.card .pr{display:block;font-weight:700;margin-top:6px;font-size:15px}
 .fmap a:hover{color:var(--ink)}
 @media (max-width:860px){.fmap{grid-template-columns:1fr 1fr}.fmap>div:first-child{grid-column:1/-1}}
 .sec.split{padding-block:clamp(56px,7vw,100px)}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
